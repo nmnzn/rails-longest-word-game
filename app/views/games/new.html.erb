@@ -1,0 +1,12 @@
+<h1>Hello new</h1>
+<ul class="pagination pagination-lg d-flex justify-content-evenly">
+<% @grids.each do |grid| %>
+<li class="page-item border m-2"><%= grid %></li>
+<% end %>
+</ul>
+<form class="input-group mb-3" action="score" method="POST" data-turbo="false">
+  <input type="text" class="form-control" name="input" aria-describedby="button-addon2">
+  <button class="btn btn-outline-secondary" type="submit" id="button-addon2">Submit</button>
+  <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+  <%= hidden_field_tag 'grids', @grids %>
+</form>
